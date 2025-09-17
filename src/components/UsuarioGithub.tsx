@@ -23,7 +23,7 @@ interface UsuarioGithubProps {
   username?: string;
 }
 
-const UsuarioGithub = ({ username = "octocat" }: UsuarioGithubProps) => {
+const UsuarioGithub = ({ username = "marikeiske" }: UsuarioGithubProps) => {
   const [user, setUser] = useState<GitHubUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

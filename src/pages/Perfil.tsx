@@ -20,12 +20,13 @@ import {
 
 const Perfil = () => {
   const userProfile = {
-    name: "João Silva",
-    email: "joao.silva@email.com",
+    name: "marikeiske",
+    email: "marikeiske@email.com",
     phone: "+55 11 99999-9999",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
+    avatar: "https://github.com/marikeiske.png",
     role: "Desenvolvedor Mobile",
     joinDate: "Janeiro 2024",
+    githubUrl: "https://github.com/marikeiske",
     stats: {
       eventos: 12,
       repos: 25,
@@ -38,31 +39,71 @@ const Perfil = () => {
       icon: <User className="w-5 h-5" />,
       title: "Editar Perfil",
       description: "Atualize suas informações pessoais",
-      action: () => console.log("Editar perfil")
+      action: () => {
+        const nome = prompt("Digite seu nome:", userProfile.name);
+        const email = prompt("Digite seu email:", userProfile.email);
+        if (nome && email) {
+          alert(`Perfil atualizado!\nNome: ${nome}\nEmail: ${email}`);
+        }
+      }
     },
     {
       icon: <Bell className="w-5 h-5" />,
       title: "Notificações",
       description: "Gerencie suas preferências de notificação",
-      action: () => console.log("Notificações")
+      action: () => {
+        const opcoes = ["Todas as notificações", "Apenas eventos", "Apenas GitHub", "Desativar todas"];
+        const escolha = prompt(`Escolha uma opção:\n${opcoes.map((opt, i) => `${i+1}. ${opt}`).join('\n')}`);
+        if (escolha) {
+          const indice = parseInt(escolha) - 1;
+          if (indice >= 0 && indice < opcoes.length) {
+            alert(`Notificações configuradas para: ${opcoes[indice]}`);
+          }
+        }
+      }
     },
     {
       icon: <Shield className="w-5 h-5" />,
       title: "Privacidade",
       description: "Configurações de segurança e privacidade",
-      action: () => console.log("Privacidade")
+      action: () => {
+        const configuracoes = {
+          perfil: confirm("Perfil público?"),
+          github: confirm("Mostrar repositórios?"),  
+          eventos: confirm("Mostrar eventos participados?")
+        };
+        alert(`Configurações salvas:\nPerfil público: ${configuracoes.perfil ? 'Sim' : 'Não'}\nMostrar GitHub: ${configuracoes.github ? 'Sim' : 'Não'}\nMostrar eventos: ${configuracoes.eventos ? 'Sim' : 'Não'}`);
+      }
     },
     {
       icon: <Palette className="w-5 h-5" />,
       title: "Aparência",
       description: "Personalize o tema do aplicativo",
-      action: () => console.log("Aparência")
+      action: () => {
+        const temas = ["Escuro", "Claro", "Automático"];
+        const escolha = prompt(`Escolha um tema:\n${temas.map((tema, i) => `${i+1}. ${tema}`).join('\n')}`);
+        if (escolha) {
+          const indice = parseInt(escolha) - 1;
+          if (indice >= 0 && indice < temas.length) {
+            alert(`Tema alterado para: ${temas[indice]}`);
+          }
+        }
+      }
     },
     {
       icon: <HelpCircle className="w-5 h-5" />,
       title: "Ajuda & Suporte",
       description: "Central de ajuda e contato",
-      action: () => console.log("Ajuda")
+      action: () => {
+        const opcoes = ["FAQ", "Contatar Suporte", "Reportar Bug", "Sugerir Melhoria"];
+        const escolha = prompt(`Como podemos ajudar?\n${opcoes.map((opt, i) => `${i+1}. ${opt}`).join('\n')}`);
+        if (escolha) {
+          const indice = parseInt(escolha) - 1;
+          if (indice >= 0 && indice < opcoes.length) {
+            alert(`Redirecionando para: ${opcoes[indice]}`);
+          }
+        }
+      }
     }
   ];
 
@@ -140,6 +181,17 @@ const Perfil = () => {
             <div className="flex items-center gap-3 text-sm">
               <Phone className="w-4 h-4 text-primary" />
               <span className="text-foreground">{userProfile.phone}</span>
+            </div>
+            <div className="flex items-center gap-3 text-sm">
+              <Github className="w-4 h-4 text-primary" />
+              <a 
+                href={userProfile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline"
+              >
+                {userProfile.githubUrl}
+              </a>
             </div>
           </div>
         </Card>

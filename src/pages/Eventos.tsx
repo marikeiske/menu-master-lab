@@ -42,7 +42,19 @@ const Eventos = () => {
         title="Eventos" 
         showBackButton={false}
         rightAction={
-          <Button size="sm" variant="ghost" className="p-2 text-primary">
+          <Button 
+            size="sm" 
+            variant="ghost" 
+            className="p-2 text-primary"
+            onClick={() => {
+              const titulo = prompt("Título do evento:");
+              const data = prompt("Data (DD/MM/AAAA):");
+              const local = prompt("Local:");
+              if (titulo && data && local) {
+                alert(`Evento criado!\nTítulo: ${titulo}\nData: ${data}\nLocal: ${local}`);
+              }
+            }}
+          >
             <Plus className="w-5 h-5" />
           </Button>
         }
@@ -80,7 +92,20 @@ const Eventos = () => {
           <p className="text-muted-foreground mb-4">
             Tem uma ideia para um workshop ou palestra? Compartilhe com a comunidade!
           </p>
-          <Button className="bg-[var(--gradient-accent)] hover:opacity-90 text-primary-foreground">
+          <Button 
+            className="bg-[var(--gradient-accent)] hover:opacity-90 text-primary-foreground"
+            onClick={() => {
+              const titulo = prompt("Título do evento:");
+              const descricao = prompt("Descrição:");
+              const data = prompt("Data (DD/MM/AAAA):");
+              const local = prompt("Local:");
+              const categoria = prompt("Categoria (Workshop, Palestra, Competição):");
+              
+              if (titulo && descricao && data && local && categoria) {
+                alert(`Evento "${titulo}" criado com sucesso!\n\nDescrição: ${descricao}\nData: ${data}\nLocal: ${local}\nCategoria: ${categoria}`);
+              }
+            }}
+          >
             Criar Evento
           </Button>
         </Card>

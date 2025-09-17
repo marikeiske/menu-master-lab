@@ -52,13 +52,9 @@ const Index = () => {
           <h1 className="text-2xl font-bold text-primary-foreground mb-2">
             Aplicativo Mobile
           </h1>
-          <p className="text-primary-foreground/80 mb-4">
+          <p className="text-primary-foreground/80">
             Demonstração de navegação Stack e Bottom Tabs
           </p>
-          <div className="flex items-center justify-center gap-2 text-primary-foreground/80">
-            <Zap className="w-4 h-4" />
-            <span className="text-sm">React • TypeScript • Tailwind</span>
-          </div>
         </Card>
 
         {/* Features */}
@@ -67,7 +63,11 @@ const Index = () => {
             Recursos Implementados
           </h2>
           {features.map((feature, index) => (
-            <Card key={index} className="p-4 bg-[var(--gradient-card)] border-border/50">
+            <Card key={index} className="p-4 bg-[var(--gradient-card)] border-border/50 hover:bg-[var(--gradient-card)]/80 transition-all duration-200 cursor-pointer" onClick={() => {
+              if (index === 0) window.alert('Stack Navigator: Navegação hierárquica entre telas');
+              if (index === 1) window.alert('Bottom Tabs: Navegação principal do app');
+              if (index === 2) window.alert('Componentes customizados para eventos e perfis GitHub');
+            }}>
               <div className="flex items-center gap-4">
                 <div className="text-primary">
                   {feature.icon}
@@ -80,7 +80,7 @@ const Index = () => {
                     {feature.description}
                   </p>
                 </div>
-                <ArrowRight className="w-4 h-4 text-muted-foreground" />
+                <ArrowRight className="w-4 h-4 text-muted-foreground hover:text-primary transition-colors" />
               </div>
             </Card>
           ))}
@@ -105,7 +105,7 @@ const Index = () => {
             <h3 className="text-sm font-medium text-muted-foreground px-2">
               Componente UsuarioGithub
             </h3>
-            <UsuarioGithub username="octocat" />
+            <UsuarioGithub username="marikeiske" />
           </div>
         </div>
 
