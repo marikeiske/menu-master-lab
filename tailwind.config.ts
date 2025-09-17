@@ -47,6 +47,14 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        // Mobile Design System
+        mobile: {
+          header: "hsl(var(--mobile-header))",
+          "header-foreground": "hsl(var(--mobile-header-foreground))",
+          "tab-bar": "hsl(var(--tab-bar))",
+          "tab-active": "hsl(var(--tab-active))",
+          "tab-inactive": "hsl(var(--tab-inactive))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
