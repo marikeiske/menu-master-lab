@@ -1,3 +1,21 @@
+# Menu Master Lab
+
+React web prototype exploring mobile-style navigation and developer community interfaces.
+
+## Implementation
+
+Routes cover home, events, GitHub and profile screens. Stack and bottom-tab navigation components organize the interface. The events screen displays sample events and uses browser prompts and alerts for creation demonstrations; these do not persist new events. The GitHub screen accepts usernames and delegates profile rendering to `UsuarioGithub`.
+
+## Local development
+
+Run `npm install` and `npm run dev` in the Vite project.
+
+## Status
+
+Educational web prototype, not a native mobile application. Event persistence, form validation, API behavior and accessibility require further verification. Originally scaffolded with Lovable.
+
+## Previous project documentation
+
 # Welcome to your Lovable project
 
 ## Project info
